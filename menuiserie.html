@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menuiserie — Volets, fenêtres, portes & baies | BATISHOP</title>
+  <meta name="description" content="Le rayon menuiserie Batishop : volets battants et roulants, fenêtres, portes d'entrée, baies vitrées et portes de garage. Rendus studio, stocks réels." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0f16'/%3E%3Cpath d='M9 23V13l7-5 7 5v10h-5v-6h-4v6z' fill='%23e08743'/%3E%3C/svg%3E" />
+</head>
+<body data-page="menuiserie">
+
+  <header class="site-header solid" id="siteHeader">
+    <a class="brand" href="./index.html" aria-label="Batishop, accueil">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor" opacity=".12"/><path d="M9 23V13l7-5 7 5v10h-5v-6h-4v6z" fill="var(--copper)"/></svg>
+      <span class="brand-word">BATI<em>SHOP</em></span>
+    </a>
+    <nav class="main-nav" aria-label="Navigation principale">
+      <a href="./index.html#maquette">La maquette</a>
+      <a href="./index.html#apropos">À propos</a>
+      <a href="./index.html#catalogue">Catalogue</a>
+      <a href="./index.html#categories" class="is-active">Rayons</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost" href="#devis">Devis express</a>
+      <button class="cart-btn" id="cartBtn" aria-label="Panier">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h15l-1.6 9.2a2 2 0 0 1-2 1.8H8.7a2 2 0 0 1-2-1.7L5 5.5A1.5 1.5 0 0 0 3.5 4H2.5"/><circle cx="9.5" cy="21" r="1"/><circle cx="16.5" cy="21" r="1"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="cat-page">
+    <!-- ══════════ HERO RAYON ══════════ -->
+    <section class="cat-hero">
+      <div class="cat-hero-text">
+        <nav class="crumbs" aria-label="Fil d'ariane"><a href="./index.html">Accueil</a><i>/</i><a href="./index.html#categories">Rayons</a><i>/</i><span>Menuiserie</span></nav>
+        <h1 class="cat-hero-title">Menui<wbr/>serie</h1>
+        <p class="cat-hero-sub">Volets battants &amp; roulants, fenêtres, portes d'entrée, baies vitrées, portes de garage. Sur mesure ou dimensions standard, posé par vous ou par nos artisans partenaires.</p>
+        <div class="cat-hero-meta">
+          <span><strong>11 173</strong> produits réseau</span><i></i>
+          <span><strong>8</strong> boutiques spécialisées</span><i></i>
+          <span><strong>A+</strong> performance thermique</span>
+        </div>
+        <div class="hero-cta-row">
+          <a class="btn btn-solid" href="./rayon.html?cat=menuiserie">Catalogue réseau <span class="arr">↗</span></a>
+          <a class="btn btn-ghost" href="#produits">Notre sélection studio</a>
+        </div>
+      </div>
+      <figure class="cat-hero-visual">
+        <div class="render-frame xl">
+          <canvas id="catHeroRender" width="980" height="760" aria-label="Rendu studio : fenêtre et volets battants Batishop"></canvas>
+          <figcaption class="render-tag">Rendu maquette temps réel — volet battant chêne, gamme Atelier</figcaption>
+        </div>
+      </figure>
+    </section>
+
+    <!-- ══════════ SOUS-RAYONS + PRODUITS ══════════ -->
+    <section class="cat-products" id="produits">
+      <div class="catalogue-head tight">
+        <div>
+          <p class="kicker"><span class="tick"></span>Le rayon complet</p>
+          <h2 class="sec-title">Chaque ouverture,<br/><em>maîtrisée.</em></h2>
+        </div>
+      </div>
+      <div class="filter-row" id="menuiserieFilters" role="tablist" aria-label="Filtrer la menuiserie">
+        <button class="chip is-active" data-filter="all">Tout le rayon</button>
+        <button class="chip" data-filter="volet-battant">Volets battants</button>
+        <button class="chip" data-filter="volet-roulant">Volets roulants</button>
+        <button class="chip" data-filter="fenetre">Fenêtres</button>
+        <button class="chip" data-filter="porte">Portes d'entrée</button>
+        <button class="chip" data-filter="baie">Baies vitrées</button>
+        <button class="chip" data-filter="garage">Garage</button>
+      </div>
+      <div class="product-grid" id="menuiserieGrid"><!-- injecté par menuiserie.js --></div>
+    </section>
+
+    <!-- ══════════ ARGUMENTAIRE ══════════ -->
+    <section class="cat-args">
+      <div class="categories-head">
+        <p class="kicker"><span class="tick"></span>Pourquoi Batishop</p>
+        <h2 class="sec-title">La menuiserie,<br/><em>sans mauvaise surprise.</em></h2>
+      </div>
+      <div class="args-grid">
+        <article class="arg-card">
+          <span class="arg-num">01</span>
+          <h3>Métré vérifié deux fois</h3>
+          <p>Envoyez vos cotes, notre bureau d'étude les contrevérifie avant mise en fabrication. Erreur de mesure&nbsp;? Reprise offerte.</p>
+        </article>
+        <article class="arg-card">
+          <span class="arg-num">02</span>
+          <h3>Fabrication française, 10 ans</h3>
+          <p>Douze ateliers partenaires, garantie décennale sur les dormants, quincaillerie inox garantie à vie.</p>
+        </article>
+        <article class="arg-card">
+          <span class="arg-num">03</span>
+          <h3>Pose certifiée RGE</h3>
+          <p>Réseau de 800 poseurs certifiés. Éligible MaPrimeRénov' et TVA 5,5&nbsp;% sur la rénovation énergétique.</p>
+        </article>
+        <article class="arg-card">
+          <span class="arg-num">04</span>
+          <h3>Stock réel, délais tenus</h3>
+          <p>Les dimensions standard partent sous 24&nbsp;h. Le sur-mesure est daté à la commande — et la date est tenue.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ══════════ CTA DEVIS ══════════ -->
+    <section class="cta-final" id="devis">
+      <div class="cta-final-inner">
+        <p class="kicker light"><span class="tick"></span>Sur mesure</p>
+        <h2>Vos cotes, nos ateliers.<br/><em>Devis sous 24&nbsp;h.</em></h2>
+        <p class="cta-final-sub">Joignez photos et dimensions — un conseiller menuiserie vous rappelle avec un chiffrage ferme.</p>
+        <div class="hero-cta-row center">
+          <a class="btn btn-solid" href="#">Demander un devis</a>
+          <a class="btn btn-ghost" href="./index.html#catalogue">Retour au catalogue</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="brand-word big">BATI<em>SHOP</em></span>
+        <p>Matériaux &amp; équipements du BTP.<br/>Du gros œuvre à la finition, en 24&nbsp;h sur chantier.</p>
+        <form class="newsletter" id="newsletterForm">
+          <input type="email" placeholder="email@chantier.fr" aria-label="Votre email" required />
+          <button type="submit" class="btn btn-solid sm">S'abonner</button>
+        </form>
+      </div>
+      <nav class="footer-col" aria-label="Rayons">
+        <strong>Rayons</strong>
+        <a href="./rayon.html?cat=menuiserie">Menuiserie</a>
+        <a href="./rayon.html?cat=sanitaire">Sanitaire &amp; bain</a>
+        <a href="./rayon.html?cat=chauffage">Chauffage &amp; plomberie</a>
+        <a href="./rayon.html?cat=outillage">Outillage pro</a>
+        <a href="./rayon.html?cat=electricite">Électricité</a>
+      </nav>
+      <nav class="footer-col" aria-label="Entreprise">
+        <strong>Batishop</strong>
+        <a href="./index.html#apropos">À propos</a>
+        <a href="#">Nos agences</a>
+        <a href="#">Recrutement</a>
+        <a href="#">Presse</a>
+      </nav>
+      <nav class="footer-col" aria-label="Aide">
+        <strong>Aide</strong>
+        <a href="#">Livraison chantier</a>
+        <a href="#">Retours 60 jours</a>
+        <a href="#">Paiement pro</a>
+        <a href="#">Contact</a>
+      </nav>
+    </div>
+    <div class="footer-base">
+      <span>© 2026 Batishop SAS — Bâtir mieux, plus vite.</span>
+      <span class="footer-legal"><a href="#">Mentions légales</a> · <a href="#">CGV</a> · <a href="#">Confidentialité</a></span>
+    </div>
+    <div class="footer-ghost" aria-hidden="true">BATISHOP</div>
+  </footer>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script type="module" src="/src/menuiserie.js"></script>
+</body>
+</html>

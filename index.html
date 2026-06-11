@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BATISHOP — Tout pour bâtir, du gros œuvre à la finition</title>
+  <meta name="description" content="Batishop, le distributeur nouvelle génération de matériaux et produits du BTP. Explorez la maison couche par couche et équipez chaque pièce." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@300,400,500,700,900&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0f16'/%3E%3Cpath d='M9 23V13l7-5 7 5v10h-5v-6h-4v6z' fill='%23e08743'/%3E%3C/svg%3E" />
+</head>
+<body data-page="home">
+
+  <!-- ══════════ LOADER ══════════ -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <div class="loader-logo">BATI<span>SHOP</span></div>
+      <div class="loader-bar"><div class="loader-bar-fill" id="loaderFill"></div></div>
+      <div class="loader-status"><span id="loaderLabel">Fabrication de la maquette&hellip;</span><span id="loaderPct">0%</span></div>
+    </div>
+  </div>
+
+  <!-- ══════════ HEADER ══════════ -->
+  <header class="site-header" id="siteHeader">
+    <a class="brand" href="./index.html" aria-label="Batishop, accueil">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor" opacity=".12"/><path d="M9 23V13l7-5 7 5v10h-5v-6h-4v6z" fill="var(--copper)"/></svg>
+      <span class="brand-word">BATI<em>SHOP</em></span>
+    </a>
+    <nav class="main-nav" aria-label="Navigation principale">
+      <a href="#maquette">La maquette</a>
+      <a href="#apropos">À propos</a>
+      <a href="#catalogue">Catalogue</a>
+      <a href="#categories">Rayons</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost" href="#catalogue">Devis express</a>
+      <button class="cart-btn" id="cartBtn" aria-label="Panier">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h15l-1.6 9.2a2 2 0 0 1-2 1.8H8.7a2 2 0 0 1-2-1.7L5 5.5A1.5 1.5 0 0 0 3.5 4H2.5"/><circle cx="9.5" cy="21" r="1"/><circle cx="16.5" cy="21" r="1"/></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ══════════ HERO / MAQUETTE 3D ══════════ -->
+    <section class="hero" id="maquette">
+      <div class="hero-pin" id="heroPin">
+        <canvas id="stage" aria-label="Maquette 3D interactive d'une maison Batishop"></canvas>
+        <div class="stage-vignette" aria-hidden="true"></div>
+
+        <!-- Intro copy -->
+        <div class="hero-copy" id="heroCopy">
+          <p class="hero-eyebrow"><span class="tick"></span>Négoce nouvelle génération — 42&nbsp;000 références BTP</p>
+          <h1 class="hero-title">Tout pour<br/><span>bâtir.</span></h1>
+          <p class="hero-sub">Scrollez&nbsp;: la maison se déconstruit couche par couche.<br/>Chaque élément est un rayon. Cliquez, c'est en stock.</p>
+          <div class="hero-cta-row">
+            <a class="btn btn-solid" href="#catalogue">Explorer le catalogue</a>
+            <a class="btn btn-ghost" href="./menuiserie.html">Rayon menuiserie <span class="arr">↗</span></a>
+          </div>
+        </div>
+
+        <!-- HUD : rail de phases -->
+        <aside class="phase-rail" id="phaseRail" aria-hidden="true">
+          <div class="phase-rail-line"><div class="phase-rail-fill" id="phaseRailFill"></div></div>
+          <ol id="phaseList">
+            <li data-phase="0"><i>00</i>Maquette</li>
+            <li data-phase="1"><i>01</i>Couverture</li>
+            <li data-phase="2"><i>02</i>Charpente</li>
+            <li data-phase="3"><i>03</i>Isolation</li>
+            <li data-phase="4"><i>04</i>Gros œuvre</li>
+            <li data-phase="5"><i>05</i>Cuisine</li>
+            <li data-phase="6"><i>06</i>Salle de bain</li>
+            <li data-phase="7"><i>07</i>Salon</li>
+            <li data-phase="8"><i>08</i>Chambre</li>
+          </ol>
+        </aside>
+
+        <!-- HUD : carte de phase courante -->
+        <a class="phase-card" id="phaseCard" href="#" aria-live="polite">
+          <span class="phase-card-tag" id="phaseCardTag">Phase 01</span>
+          <strong class="phase-card-title" id="phaseCardTitle">Couverture &amp; toiture</strong>
+          <span class="phase-card-desc" id="phaseCardDesc">Tuiles, écrans, zinguerie — 1&nbsp;240 produits</span>
+          <span class="phase-card-cta">Explorer le rayon <span class="arr">↗</span></span>
+        </a>
+
+        <!-- HUD : indication scroll -->
+        <div class="scroll-hint" id="scrollHint" aria-hidden="true">
+          <span class="scroll-hint-wheel"><i></i></span>
+          <span>Scrollez pour déconstruire</span>
+        </div>
+
+        <!-- Tooltip survol 3D -->
+        <div class="hotspot-tip" id="hotspotTip" aria-hidden="true">
+          <span class="hotspot-tip-cat" id="hotspotTipCat">Menuiserie</span>
+          <span class="hotspot-tip-count" id="hotspotTipCount">240 produits ↗</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ À PROPOS ══════════ -->
+    <section class="about" id="apropos">
+      <div class="about-head">
+        <p class="kicker"><span class="tick"></span>À propos</p>
+        <h2 class="sec-title">Le négoce,<br/><em>réinventé.</em></h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p class="lead">Batishop est né sur les chantiers. Depuis 2009, nous équipons artisans, constructeurs et particuliers exigeants — du parpaing à la poignée de porte, en passant par la pompe à chaleur.</p>
+          <p>Notre conviction&nbsp;: choisir ses matériaux devrait être aussi précis qu'un plan d'exécution. Alors nous avons modélisé la maison entière. Chaque couche, chaque réseau, chaque finition correspond à un rayon expert, des stocks réels et des conseillers qui ont déjà tenu une truelle.</p>
+          <p>Livraison sur chantier en 24&nbsp;h, retours sous 60&nbsp;jours, et un bureau d'étude intégré pour vos métrés. Le BTP mérite son flagship.</p>
+          <div class="about-sign">
+            <span class="about-sign-name">Félix L.</span>
+            <span class="about-sign-role">Fondateur, Batishop</span>
+          </div>
+        </div>
+        <div class="about-stats">
+          <div class="stat-card"><strong class="stat-num" data-count="42000">0</strong><span>références en stock permanent</span></div>
+          <div class="stat-card"><strong class="stat-num" data-count="120">0</strong><span>agences &amp; points de retrait</span></div>
+          <div class="stat-card"><strong class="stat-num" data-count="24" data-suffix="h">0</strong><span>livraison directe chantier</span></div>
+          <div class="stat-card"><strong class="stat-num" data-count="98" data-suffix="%">0</strong><span>de pros satisfaits (12&nbsp;400 avis)</span></div>
+        </div>
+      </div>
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track" id="marqueeTrack">
+          <span>Gros œuvre</span><i>◆</i><span>Couverture</span><i>◆</i><span>Charpente</span><i>◆</i><span>Isolation</span><i>◆</i><span>Menuiserie</span><i>◆</i><span>Plomberie</span><i>◆</i><span>Chauffage</span><i>◆</i><span>Électricité</span><i>◆</i><span>Carrelage</span><i>◆</i><span>Sanitaire</span><i>◆</i><span>Peinture</span><i>◆</i><span>Outillage</span><i>◆</i>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════ CATALOGUE GÉNÉRAL ══════════ -->
+    <section class="catalogue" id="catalogue">
+      <div class="catalogue-head">
+        <div>
+          <p class="kicker"><span class="tick"></span>Catalogue — sélection du moment</p>
+          <h2 class="sec-title">Les essentiels<br/><em>du chantier.</em></h2>
+        </div>
+        <p class="catalogue-note">Chaque visuel est un rendu studio généré en temps réel par notre maquette — ce que vous voyez est ce que nous modélisons.</p>
+      </div>
+      <div class="filter-row" id="catalogFilters" role="tablist" aria-label="Filtrer le catalogue">
+        <button class="chip is-active" data-filter="all">Tous</button>
+        <button class="chip" data-filter="menuiserie">Menuiserie</button>
+        <button class="chip" data-filter="chauffage">Chauffage &amp; plomberie</button>
+        <button class="chip" data-filter="couverture">Couverture</button>
+        <button class="chip" data-filter="gros-oeuvre">Gros œuvre</button>
+        <button class="chip" data-filter="isolation">Isolation</button>
+        <button class="chip" data-filter="sanitaire">Sanitaire</button>
+        <button class="chip" data-filter="sols">Sols &amp; finitions</button>
+        <button class="chip" data-filter="electricite">Électricité</button>
+        <button class="chip" data-filter="jardin">Jardin</button>
+      </div>
+      <div class="product-grid" id="catalogGrid"><!-- injecté par main.js --></div>
+    </section>
+
+    <!-- ══════════ RAYONS / CATEGORIES ══════════ -->
+    <section class="categories" id="categories">
+      <div class="categories-head">
+        <p class="kicker"><span class="tick"></span>Les rayons</p>
+        <h2 class="sec-title">Une maison,<br/><em>douze métiers.</em></h2>
+      </div>
+      <div class="cat-grid" id="catGrid"><!-- injecté par main.js --></div>
+    </section>
+
+    <!-- ══════════ CTA FINAL ══════════ -->
+    <section class="cta-final">
+      <div class="cta-final-inner">
+        <p class="kicker light"><span class="tick"></span>Bureau d'étude intégré</p>
+        <h2>Envoyez vos plans,<br/>on chiffre <em>la maison entière.</em></h2>
+        <p class="cta-final-sub">Métré complet, variantes de gammes et disponibilité temps réel sous 48&nbsp;h.</p>
+        <div class="hero-cta-row center">
+          <a class="btn btn-solid" href="#">Déposer mes plans</a>
+          <a class="btn btn-ghost" href="#catalogue">Parcourir le catalogue</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ══════════ FOOTER ══════════ -->
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="brand-word big">BATI<em>SHOP</em></span>
+        <p>Matériaux &amp; équipements du BTP.<br/>Du gros œuvre à la finition, en 24&nbsp;h sur chantier.</p>
+        <form class="newsletter" id="newsletterForm">
+          <input type="email" placeholder="email@chantier.fr" aria-label="Votre email" required />
+          <button type="submit" class="btn btn-solid sm">S'abonner</button>
+        </form>
+      </div>
+      <nav class="footer-col" aria-label="Rayons">
+        <strong>Rayons</strong>
+        <a href="./rayon.html?cat=menuiserie">Menuiserie</a>
+        <a href="./rayon.html?cat=sanitaire">Sanitaire &amp; bain</a>
+        <a href="./rayon.html?cat=chauffage">Chauffage &amp; plomberie</a>
+        <a href="./rayon.html?cat=outillage">Outillage pro</a>
+        <a href="./rayon.html?cat=electricite">Électricité</a>
+      </nav>
+      <nav class="footer-col" aria-label="Entreprise">
+        <strong>Batishop</strong>
+        <a href="#apropos">À propos</a>
+        <a href="#">Nos agences</a>
+        <a href="#">Recrutement</a>
+        <a href="#">Presse</a>
+      </nav>
+      <nav class="footer-col" aria-label="Aide">
+        <strong>Aide</strong>
+        <a href="#">Livraison chantier</a>
+        <a href="#">Retours 60 jours</a>
+        <a href="#">Paiement pro</a>
+        <a href="#">Contact</a>
+      </nav>
+    </div>
+    <div class="footer-base">
+      <span>© 2026 Batishop SAS — Bâtir mieux, plus vite.</span>
+      <span class="footer-legal"><a href="#">Mentions légales</a> · <a href="#">CGV</a> · <a href="#">Confidentialité</a></span>
+    </div>
+    <div class="footer-ghost" aria-hidden="true">BATISHOP</div>
+  </footer>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

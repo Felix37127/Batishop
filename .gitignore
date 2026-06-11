@@ -1,0 +1,15 @@
+# Dépendances
+node_modules/
+
+# Build Vite
+dist/
+
+# Données brutes du crawl (regénérables via tools/crawl/*.mjs)
+# network.json & counts.json (utilisés par l'app) sont dans src/data et SONT versionnés
+tools/crawl/out/
+
+# Système / éditeurs
+.DS_Store
+*.log
+.vscode/
+.idea/
